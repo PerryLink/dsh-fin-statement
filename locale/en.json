@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Financial statement tie-out",
+    "description": "Deterministic arithmetic tie-out and workpaper for the balance sheet, income statement and cash flow: totals, net profit, cash reconciliation, multi-period cash continuity and optional retained-earnings rollforward. Arithmetic only; no audit or tax opinion."
+  }
+}

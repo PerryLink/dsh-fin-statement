@@ -1,0 +1,58 @@
+{
+  "name": "dsh-fin-statement",
+  "version": "0.1.0",
+  "description": "Deterministic three-statement tie-out and workpaper for DeepSeek Harness: balance sheet, income statement and cash flow arithmetic checks, multi-period cash continuity and optional retained-earnings rollforward, with Markdown workpaper output.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./lib/statement.mjs": "./lib/statement.mjs",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-0 <0.4.0-0"
+  },
+  "scripts": {
+    "check": "node --test tests/*.test.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "financial-statements",
+    "tie-out",
+    "workpaper",
+    "accounting",
+    "balance-sheet",
+    "cash-flow",
+    "reconciliation"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-fin-statement.git"
+  },
+  "author": {
+    "name": "PerryLink",
+    "url": "https://github.com/PerryLink"
+  }
+}

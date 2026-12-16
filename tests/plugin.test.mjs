@@ -305,7 +305,7 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   const pkg = JSON.parse(await readFile(new URL('package.json', root), 'utf8'))
 
   assert.equal(pkg.name, 'dsh-fin-statement')
-  assert.equal(pkg.version, '0.1.0')
+  assert.equal(pkg.version, '0.2.0')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')

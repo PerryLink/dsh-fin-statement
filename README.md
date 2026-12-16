@@ -1,6 +1,6 @@
 # dsh-fin-statement
 
-DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**MVP 0.1.0**，host-only、纯 JS、无构建、无第三方依赖）。
+DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.0**，host-only、纯 JS、无构建、无第三方依赖）。
 
 > **声明 / Disclaimer**：本项目是 PerryLink 社区插件，**与 DeepSeek 官方无关联（not affiliated with DeepSeek）**。DeepSeek、DeepSeek Harness 等名称归其各自权利人所有。许可证：Apache-2.0。
 
@@ -174,14 +174,24 @@ DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**MVP 0.1.0
 - 未检查项：期初留存收益与上一期期末留存收益的衔接、现金流量表补充资料（MVP 范围外）。
 ```
 
-## 安装与启用（未在运行中的 DSH profile 实测）
+## 安装与启用（临时 profile 已验证；真实 GUI 未验证）
 
 本包是标准 DSH bundle：
 
 - `package.json` 声明 `dsh.manifestVersion: 1` 与 `dsh.bundle.patch: ./cordis.patch.yml`；`cordis.patch.yml` 插入 id/name 为 `dsh-fin-statement` 的 Host 行（`config: {}`，无配置项、无存储、无网络）。
-- 通过 DSH 的插件安装入口（Plugin Manager → Add plugin / `install_bundle`）安装本目录或打包产物；具体 profile 激活流程以宿主版本为准。**本 MVP 未在运行中的 DSH profile 里执行安装/激活验证（见「验证与未验证」）**。
+- 通过 DSH 的插件安装入口（Plugin Manager → Add plugin / `install_bundle`）安装本目录或打包产物；具体 profile 激活流程以宿主版本为准。已在临时 DSH profile 中安装/卸载验证（2026-12-16）；真实 GUI 会话中的工具调用未验证。
 - `package.json` 的 `exports` 导出 `.`、`./lib/statement.mjs`、`./package.json`、`./locale/*.json`、`./icon`；`locale/en.json`、`locale/zh.json` 提供 `meta.title` / `meta.description`，`icon.svg` 为自绘原创图标（36×36，< 1 KiB）。未提供 `meta.detail`，详情页回退到本 README。
 - 无 Client/UI 入口；无 `Config` schema（无配置项）。无 `ctx.provide` 服务；库 API 可直接从 `./lib/statement.mjs` 或包根导入。
+
+## CLI
+
+```sh
+node bin/dsh-fin-statement.mjs validate --file statements.json
+node bin/dsh-fin-statement.mjs check --file statements.json --format json
+node bin/dsh-fin-statement.mjs check --file statements.json --tolerance 0.01 --out workpaper.md
+```
+
+`check` 退出码：0 = 输入有效且无 findings；2 = 输入有效但有 findings；1 = 输入/参数错误。`validate` 退出码 0 表示输入形状有效，1 表示无效。
 
 ## 库 API（可嵌入，无工具依赖）
 
@@ -215,7 +225,7 @@ const result = checkStatements(statements, { tolerance: 1, format: 'markdown' })
 - **容差为单一全局值**：不支持按检查项/科目分别设置容差；默认 `1` 对绝对金额较大的报表较宽松，必要时请显式传 `tolerance`（如 `0` 或 `0.01`）。
 - **数值范围**：数值须为有限数且绝对值 ≤ `1e300`；超出按输入错误拒绝，以避免求和/求差溢出导致输出不可序列化。
 - **工作底稿是纯文本 Markdown**：不生成 Excel/PDF，不写文件，不做多语言切换（底稿为中文）。
-- 无 CLI、无 MCP、无持久化、无历史版本对比；每次调用独立、无状态。
+- 无 MCP、无持久化、无历史版本对比；每次调用独立、无状态。提供独立 CLI（`bin/dsh-fin-statement.mjs`）。
 
 ## 测试
 
@@ -247,7 +257,7 @@ node --test tests/*.test.mjs
 
 **未验证 / 未包含**：
 
-- **未在运行中的 DSH profile 安装/激活**：未走 Plugin Manager / `install_bundle`，未验证插件行、卡片、详情页、locale/icon 渲染效果与重启/HMR 行为（图标与 locale 仅做静态结构检查）。
+- **未在运行中的真实 DSH GUI 安装/激活**：已验证临时 profile 的安装/卸载；未验证插件卡片、详情页、locale/icon 渲染效果与重启/HMR 行为（图标与 locale 仅做静态结构检查）。
 - **未在 Node 22 运行时实测**（仅在 Node `v24.22.3` 上运行；代码未使用 24 专属 API，但未实跑）；未在 Windows / 其他平台实测。
 - 未在 `0.3.0-rc.2` 之外的 DSH 版本实跑；`>=0.2.1-0 <0.4.0-0` 只是声明范围与 semver 计算。
 - 未做性能/超大输入基准（例如数百期报表的工作底稿体积）；未做模糊测试。

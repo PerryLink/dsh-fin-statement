@@ -36,6 +36,7 @@ Commands:
   validate   validate the input shape without running the checks
 
 Options:
+  --help, -h               show this help
   --file <path>            input JSON file (required)
   --format markdown|json   check output format (default: markdown)
   --tolerance <number>     arithmetic tolerance (default: 1)
@@ -47,7 +48,7 @@ function readJson(path) {
 }
 
 async function main() {
-  if (options.help || command === 'help') {
+  if (options.help || command === 'help' || command === '--help' || command === '-h') {
     usage()
     return 0
   }

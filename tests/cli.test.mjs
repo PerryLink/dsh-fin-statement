@@ -51,6 +51,10 @@ test('CLI check renders JSON and Markdown', async () => {
     const markdown = run(['check', '--file', s.file])
     assert.equal(markdown.status, 0, markdown.stderr)
     assert.match(markdown.stdout, /三表勾稽工作底稿/)
+
+    const help = run(['--help'])
+    assert.equal(help.status, 0, help.stderr)
+    assert.match(help.stdout, /^Usage: dsh-fin-statement /)
   } finally {
     await s.dispose()
   }

@@ -235,13 +235,13 @@ npm test
 node --test tests/*.test.mjs
 ```
 
-覆盖：有效单期/多期（含/不含 `equityRollforward`）报表 clean；负数金额；15 个 finding code 逐项可检出（方程类隔离验证）且 `expected/actual/difference/period` 正确；`BS_CASH_EXCEEDS_CURRENT` 为 warning；默认容差 `1` 与边界（恰好 1 通过、1.0001 失败、50 容差覆盖）；`tolerance=0` 下浮点舍入不误报而真实小数差异可检出；多期 `CF_LINK` 现金衔接与容差；`equityRollforward` 三项检查及「最后一期」归属；缺字段/非数字/非有限数/空 `periods`/非法 `label`/`entity`/`currency`/`rollforward`/超范围数值的路径化错误与错误条数上限；未知字段忽略；`null` 可选字段；`format=json` 省略 `markdown`；Markdown 工作底稿结构（每期一张表、行数、失败项、声明与局限、换行清洗）；工具参数/输出 schema 与 DSH schema 子集一致性及输出值校验；插件注册/注销；manifest、`cordis.patch.yml`、locale、icon 与 README 一致性。
+覆盖：有效单期/多期（含/不含 `equityRollforward`）报表 clean；负数金额；15 个 finding code 逐项可检出（方程类隔离验证）且 `expected/actual/difference/period` 正确；`BS_CASH_EXCEEDS_CURRENT` 为 warning；默认容差 `1` 与边界（恰好 1 通过、1.0001 失败、50 容差覆盖）；`tolerance=0` 下浮点舍入不误报而真实小数差异可检出；多期 `CF_LINK` 现金衔接与容差；`equityRollforward` 三项检查及「最后一期」归属；缺字段/非数字/非有限数/空 `periods`/非法 `label`/`entity`/`currency`/`rollforward`/超范围数值的路径化错误与错误条数上限；未知字段忽略；`null` 可选字段；`format=json` 省略 `markdown`；Markdown 工作底稿结构（每期一张表、行数、失败项、声明与局限、换行清洗）；CLI `check`/`validate` 与 `--help`；工具参数/输出 schema 与 DSH schema 子集一致性及输出值校验；插件注册/注销；manifest、`cordis.patch.yml`、locale、icon 与 README 一致性。
 
-实际结果（2026-12-14，Node `v24.22.3`，`node --test tests/*.test.mjs`）：
+实际结果（2026-12-17，Node `v24.22.3`，`node --test tests/*.test.mjs`）：
 
 ```text
-ℹ tests 46
-ℹ pass 46
+ℹ tests 48
+ℹ pass 48
 ℹ fail 0
 ```
 
@@ -249,17 +249,17 @@ node --test tests/*.test.mjs
 
 本地已验证：
 
-- `node --test tests/*.test.mjs`：46/46 通过（约 0.1 s）；`npm pack --dry-run` 列出 9 个文件（LICENSE、README、cordis.patch.yml、icon.svg、index.js、lib/statement.mjs、locale/*.json、package.json），无运行时依赖、无构建步骤。
-- 用 DSH checkout（`0.3.0-rc.2`）的 `assertSupportedJsonSchema` 校验工具参数与输出 schema；用 `validateJsonSchemaValue` 校验 6 类代表性输出（clean markdown、多期+滚动表、error+warning、format=json、缺 `statements`、非法 `tolerance`）全部通过。
+- `node --test tests/*.test.mjs`：48/48 通过（约 0.1 s）；`npm pack --dry-run` 列出 10 个文件（LICENSE、README、bin/dsh-fin-statement.mjs、cordis.patch.yml、icon.svg、index.js、lib/statement.mjs、locale/*.json、package.json），无运行时依赖、无构建步骤。
+- 用 DSH checkout（`0.3.0-rc.3`）的 `assertSupportedJsonSchema` 校验工具参数与输出 schema；用 `validateJsonSchemaValue` 校验 6 类代表性输出（clean markdown、多期+滚动表、error+warning、format=json、缺 `statements`、非法 `tolerance`）全部通过。
 - 用 checkout 的 vendored Cordis 4.2.0 运行时（`root.provide('tools', …)` + `root.plugin({name, inject, apply})`）挂载插件：`fin_statement_check` 注册成功、执行返回 clean、`root.fiber.dispose()` 后注册被清理。
-- `engines.dsh: >=0.2.1-0 <0.4.0-0` 按 DSH 的 semver 规则（`includePrerelease: true`）命中 `0.3.0-rc.2` / `0.3.0` / `0.3.9` / `0.2.1-0`，拒绝 `0.4.0-0` / `0.4.0`。
+- `engines.dsh: >=0.2.1-0 <0.4.0-0` 按 DSH 的 semver 规则（`includePrerelease: true`）命中 `0.3.0-rc.3` / `0.3.0` / `0.3.9` / `0.2.1-0`，拒绝 `0.4.0-0` / `0.4.0`。
 - `engines.node: ^22.19.0 || >=24.0.0` 按 semver 命中 22.19.0+ 与 24.x+；本机实际运行环境为 Node `v24.22.3`。
 
 **未验证 / 未包含**：
 
 - **未在运行中的真实 DSH GUI 安装/激活**：已验证临时 profile 的安装/卸载；未验证插件卡片、详情页、locale/icon 渲染效果与重启/HMR 行为（图标与 locale 仅做静态结构检查）。
 - **未在 Node 22 运行时实测**（仅在 Node `v24.22.3` 上运行；代码未使用 24 专属 API，但未实跑）；未在 Windows / 其他平台实测。
-- 未在 `0.3.0-rc.2` 之外的 DSH 版本实跑；`>=0.2.1-0 <0.4.0-0` 只是声明范围与 semver 计算。
+- 未在 `0.3.0-rc.3` 之外的 DSH 版本实跑；`>=0.2.1-0 <0.4.0-0` 只是声明范围与 semver 计算。
 - 未做性能/超大输入基准（例如数百期报表的工作底稿体积）；未做模糊测试。
 - 未实现 Excel/CSV 导入、科目映射、币种换算、准则判断、审计意见等；均属明确范围外。
 

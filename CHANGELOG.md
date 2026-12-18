@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 — 2026-12-18
+
+- Compatibility: declare DeepSeek Harness `0.3.0-rc.4` support in `engines.dsh` (append `>=0.3.0-0 <0.4.0-0`; existing clause kept), add the README verification stamp (`dsh-v0.3.0-rc.4` / 2026-12-18), and refresh the verification notes for the rc.4 semver / JSON-Schema / Cordis 4.2.1 probes. Tool behavior, CLI and evidence format are unchanged; rerun `node --test` 62/62 on 2026-12-18.
+
 ## 0.2.1 — 2026-12-18
 
 - Add a deterministic SHA-256 evidence manifest: `check --out <workpaper> --evidence-out <manifest> [--at <ISO-8601>]`; new `lib/evidence.mjs` exports (`buildEvidenceManifest`, `renderEvidenceJson`, `sha256Hex`, `normalizeTimestamp`, constants) and package export.

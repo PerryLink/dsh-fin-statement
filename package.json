@@ -1,6 +1,6 @@
 {
   "name": "dsh-fin-statement",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Deterministic three-statement tie-out and workpaper for DeepSeek Harness: balance sheet, income statement and cash flow arithmetic checks, multi-period cash continuity, optional retained-earnings rollforward, Markdown workpaper output, and a deterministic SHA-256 evidence manifest for the CLI.",
   "type": "module",
   "main": "./index.js",
@@ -30,7 +30,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-0 <0.4.0-0"
+    "dsh": ">=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "scripts": {
     "check": "node --test tests/*.test.mjs",

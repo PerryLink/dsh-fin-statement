@@ -1,6 +1,6 @@
 # dsh-fin-statement
 
-DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.1**，host-only、纯 JS、无构建、无第三方依赖）。
+DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.2**，host-only、纯 JS、无构建、无第三方依赖）。
 
 > **声明 / Disclaimer**：本项目是 PerryLink 社区插件，**与 DeepSeek 官方无关联（not affiliated with DeepSeek）**。DeepSeek、DeepSeek Harness 等名称归其各自权利人所有。许可证：Apache-2.0。
 
@@ -10,6 +10,8 @@ DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.1**�
 输入 statements ──▶ 校验/归一化 ──▶ 确定性检查 ──▶ { ok, entity, currency, periodCount,
                                                     findings, summary, clean, markdown? }
 ```
+
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 ## 工具
 
@@ -202,7 +204,7 @@ node bin/dsh-fin-statement.mjs check --file statements.json --out workpaper.md -
 {
   "schema": "dsh-fin-statement/evidence/v1",
   "hash_algorithm": "sha256",
-  "tool": { "name": "dsh-fin-statement", "version": "0.2.1" },
+  "tool": { "name": "dsh-fin-statement", "version": "0.2.2" },
   "generated_at": "2026-12-18T00:00:00.000Z",
   "inputs": [{ "role": "statements", "path": "statements.json", "bytes": 1234, "sha256": "…" }],
   "outputs": [{ "role": "workpaper", "path": "workpaper.md", "format": "markdown", "bytes": 5678, "sha256": "…" }],
@@ -288,16 +290,16 @@ node --test tests/*.test.mjs
 
 - `node --test tests/*.test.mjs`：62/62 通过；`npm pack --dry-run` 列出 11 个文件（LICENSE、README、bin/dsh-fin-statement.mjs、cordis.patch.yml、icon.svg、index.js、lib/evidence.mjs、lib/statement.mjs、locale/*.json、package.json），无运行时依赖、无构建步骤。
 - CLI 合成样例端到端：`check --out workpaper.md --evidence-out evidence.json --at …` 写出底稿与证据清单，清单中的输入/底稿 SHA-256 与实际文件一致，输入文件未被修改；固定 `--at` 时两次运行清单逐字节一致。
-- 用 DSH checkout（`0.3.0-rc.3`）的 `assertSupportedJsonSchema` 校验工具参数与输出 schema；用 `validateJsonSchemaValue` 校验 6 类代表性输出（clean markdown、多期+滚动表、error+warning、format=json、缺 `statements`、非法 `tolerance`）全部通过。
-- 用 checkout 的 vendored Cordis 4.2.0 运行时（`root.provide('tools', …)` + `root.plugin({name, inject, apply})`）挂载插件：`fin_statement_check` 注册成功、执行返回 clean、`root.fiber.dispose()` 后注册被清理。
-- `engines.dsh: >=0.2.1-0 <0.4.0-0` 按 DSH 的 semver 规则（`includePrerelease: true`）命中 `0.3.0-rc.3` / `0.3.0` / `0.3.9` / `0.2.1-0`，拒绝 `0.4.0-0` / `0.4.0`。
+- 2026-12-18：用 DSH checkout（`dsh-v0.3.0-rc.4-258-g9e7a095561`，rc.4 之后）的 `assertSupportedJsonSchema` 校验工具参数与输出 schema；用 `validateJsonSchemaValue` 校验 6 类代表性输出（clean markdown、多期+滚动表、error+warning、format=json、缺 `statements`、非法 `tolerance`）全部通过。
+- 2026-12-18：用 checkout 的 vendored Cordis 4.2.1 运行时（`root.provide('tools', …)` + `root.plugin({name, inject, apply})`）挂载插件：`fin_statement_check` 注册成功、执行返回 clean、`root.fiber.dispose()` 后注册被清理。
+- `engines.dsh: >=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` 按 DSH 的 semver 规则（`includePrerelease: true`；strict 亦通过）命中 `0.3.0-rc.4` / `0.3.0` / `0.3.9` / `0.2.1-0`，拒绝 `0.4.0-0` / `0.4.0`。
 - `engines.node: ^22.19.0 || >=24.0.0` 按 semver 命中 22.19.0+ 与 24.x+；本机实际运行环境为 Node `v24.22.3`。
 
 **未验证 / 未包含**：
 
 - **未在运行中的真实 DSH GUI 安装/激活**：已验证临时 profile 的安装/卸载；未验证插件卡片、详情页、locale/icon 渲染效果与重启/HMR 行为（图标与 locale 仅做静态结构检查）。
 - **未在 Node 22 运行时实测**（仅在 Node `v24.22.3` 上运行；代码未使用 24 专属 API，但未实跑）；未在 Windows / 其他平台实测。
-- 未在 `0.3.0-rc.3` 之外的 DSH 版本实跑；`>=0.2.1-0 <0.4.0-0` 只是声明范围与 semver 计算。
+- 未在运行中的真实 DSH profile 激活；未在 `0.3.0-rc.4` 之外的 DSH 版本实跑；`>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` 只是声明范围与 semver 计算。
 - 未做性能/超大输入基准（例如数百期报表的工作底稿体积）；未做模糊测试。
 - 未实现 Excel/CSV 导入、科目映射、币种换算、准则判断、审计意见等；均属明确范围外。
 - 证据清单未接入真实 audit-log/IR 产品、未做数字签名/可信时间戳；`audit-log/IR` 兼容仅指独立 JSON 可归档转交。

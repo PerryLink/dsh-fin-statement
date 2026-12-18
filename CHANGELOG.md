@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-12-18
+
+- Add a deterministic SHA-256 evidence manifest: `check --out <workpaper> --evidence-out <manifest> [--at <ISO-8601>]`; new `lib/evidence.mjs` exports (`buildEvidenceManifest`, `renderEvidenceJson`, `sha256Hex`, `normalizeTimestamp`, constants) and package export.
+- The manifest binds the exact input bytes and written workpaper bytes, tool version, timestamp, result summary and an explicit scope boundary; it is not an audit opinion, attestation, trusted timestamp or signature.
+- Refuse `--out`/`--evidence-out` paths that overwrite the input or each other; refuse evidence options without their prerequisites; write nothing for invalid input.
+- Add library and CLI evidence tests; update README verification counts and package contents; bump version to 0.2.1.
+
 ## 0.2.0 — 2026-12-16
 
 - Add standalone CLI (`bin/dsh-fin-statement.mjs`): `validate` and `check` with JSON/Markdown output, tolerance and `--out`.

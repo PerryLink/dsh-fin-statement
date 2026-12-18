@@ -305,7 +305,7 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   const pkg = JSON.parse(await readFile(new URL('package.json', root), 'utf8'))
 
   assert.equal(pkg.name, 'dsh-fin-statement')
-  assert.equal(pkg.version, '0.2.0')
+  assert.equal(pkg.version, '0.2.1')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
@@ -315,6 +315,7 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   assert.match(pkg.scripts.test, /node --test/)
   assert.equal(pkg.exports['.'], './index.js')
   assert.equal(pkg.exports['./lib/statement.mjs'], './lib/statement.mjs')
+  assert.equal(pkg.exports['./lib/evidence.mjs'], './lib/evidence.mjs')
   assert.equal(pkg.exports['./package.json'], './package.json')
   assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
   assert.equal(pkg.exports['./icon'], './icon.svg')
@@ -322,6 +323,7 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   for (const file of [
     'index.js',
     'lib/statement.mjs',
+    'lib/evidence.mjs',
     'cordis.patch.yml',
     'README.md',
     'LICENSE',
@@ -332,6 +334,8 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
     'tests/helpers.mjs',
     'tests/statement.test.mjs',
     'tests/plugin.test.mjs',
+    'tests/evidence.test.mjs',
+    'tests/cli-evidence.test.mjs',
   ]) {
     assert.ok(existsSync(fileURLToPath(new URL(file, root))), `${file} must exist`)
   }
@@ -371,6 +375,8 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
     'IFRS',
     '未知字段',
     '未验证',
+    '--evidence-out',
+    'SHA-256',
   ]) {
     assert.ok(readme.includes(needle), `README.md must mention ${needle}`)
   }

@@ -13,6 +13,8 @@ DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.2**�
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
+> **npm 发布状态（2026-12-19）**：已发布 [`dsh-fin-statement@0.2.2`](https://www.npmjs.com/package/dsh-fin-statement)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.2.2`。英文说明见 [README-en.md](README-en.md)。
+
 ## 工具
 
 插件注册一个模型可见工具：`fin_statement_check`。
@@ -178,12 +180,33 @@ DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.2**�
 
 ## 安装与启用（临时 profile 已验证；真实 GUI 未验证）
 
+```sh
+# npm 渠道（0.2.2）
+dsh plugin --profile web add dsh-fin-statement
+
+# 或本地 tarball 渠道
+npm pack
+dsh plugin --profile web add ./dsh-fin-statement-0.2.2.tgz
+```
+
+2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-fin-statement-0.2.2.tgz` 安装成功（pnpm 输出 `+ dsh-fin-statement 0.2.2`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-fin-statement`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
+
 本包是标准 DSH bundle：
 
 - `package.json` 声明 `dsh.manifestVersion: 1` 与 `dsh.bundle.patch: ./cordis.patch.yml`；`cordis.patch.yml` 插入 id/name 为 `dsh-fin-statement` 的 Host 行（`config: {}`，无配置项、无存储、无网络）。
 - 通过 DSH 的插件安装入口（Plugin Manager → Add plugin / `install_bundle`）安装本目录或打包产物；具体 profile 激活流程以宿主版本为准。已在临时 DSH profile 中安装/卸载验证（2026-12-16）；真实 GUI 会话中的工具调用未验证。
 - `package.json` 的 `exports` 导出 `.`、`./lib/statement.mjs`、`./lib/evidence.mjs`、`./package.json`、`./locale/*.json`、`./icon`；`locale/en.json`、`locale/zh.json` 提供 `meta.title` / `meta.description`，`icon.svg` 为自绘原创图标（36×36，< 1 KiB）。未提供 `meta.detail`，详情页回退到本 README。
 - 无 Client/UI 入口；无 `Config` schema（无配置项）。无 `ctx.provide` 服务；库 API 可直接从 `./lib/statement.mjs` 或包根导入。
+
+## 安全、权限与遥测
+
+- **能力面**：host-only 插件，仅注册一个模型可见工具 `fin_statement_check`；无 Client/UI 入口、无后台/子进程、无配置项（`config: {}`）、无持久化、无 `ctx.provide` 服务。
+- **文件 / 网络 / 模型**：插件代码不导入文件系统、HTTP、网络或子进程模块，不发网络请求、不调用模型、不读写文件；仅 `lib/evidence.mjs` 导入 `node:crypto` 做 SHA-256。独立 CLI 只读取 `--file` 指定的输入文件，并仅在显式 `--out` / `--evidence-out` 时写指定路径，拒绝覆盖输入或输入/输出同路径。
+- **遥测**：无遥测、无崩溃上报、无使用统计，不向 PerryLink 或任何第三方发送数据；无外部资源加载。
+- **权限**：不申请/调用宿主权限服务或文件/网络能力；工具是否可被调用由宿主的工具策略/审批层决定。本插件没有自己的访问控制或 DLP 层。
+- **数据与隐私**：工具参数与结果（含底稿）会进入 DSH 会话记录并由宿主持久化；主体名、期间标签与金额均属会话数据，请勿在输入中放入不必要的敏感信息。本插件不做脱敏、加密或 DLP。
+- **非官方与认证**：社区插件，**不是 DeepSeek 官方插件**，未经官方审核、认证或安全审计；不声称已进入官方市场或获得官方背书。SHA-256 证据清单只绑定生成时刻的输入/底稿字节一致性，不是可信时间戳、数字签名或审计意见，也不验证输入真实性。
+- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.2.2` 首包为手工 token 发布，**无 provenance**。
 
 ## CLI
 
@@ -288,12 +311,13 @@ node --test tests/*.test.mjs
 
 本地已验证：
 
-- `node --test tests/*.test.mjs`：62/62 通过；`npm pack --dry-run` 列出 11 个文件（LICENSE、README、bin/dsh-fin-statement.mjs、cordis.patch.yml、icon.svg、index.js、lib/evidence.mjs、lib/statement.mjs、locale/*.json、package.json），无运行时依赖、无构建步骤。
+- `node --test tests/*.test.mjs`：62/62 通过；`npm pack --dry-run` 列出 13 个文件（LICENSE、README.md、README-en.md、CHANGELOG.md、bin/dsh-fin-statement.mjs、cordis.patch.yml、icon.svg、index.js、lib/evidence.mjs、lib/statement.mjs、locale/en.json、locale/zh.json、package.json），无运行时依赖、无构建步骤。
 - CLI 合成样例端到端：`check --out workpaper.md --evidence-out evidence.json --at …` 写出底稿与证据清单，清单中的输入/底稿 SHA-256 与实际文件一致，输入文件未被修改；固定 `--at` 时两次运行清单逐字节一致。
 - 2026-12-18：用 DSH checkout（`dsh-v0.3.0-rc.4-258-g9e7a095561`，rc.4 之后）的 `assertSupportedJsonSchema` 校验工具参数与输出 schema；用 `validateJsonSchemaValue` 校验 6 类代表性输出（clean markdown、多期+滚动表、error+warning、format=json、缺 `statements`、非法 `tolerance`）全部通过。
 - 2026-12-18：用 checkout 的 vendored Cordis 4.2.1 运行时（`root.provide('tools', …)` + `root.plugin({name, inject, apply})`）挂载插件：`fin_statement_check` 注册成功、执行返回 clean、`root.fiber.dispose()` 后注册被清理。
 - `engines.dsh: >=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` 按 DSH 的 semver 规则（`includePrerelease: true`；strict 亦通过）命中 `0.3.0-rc.4` / `0.3.0` / `0.3.9` / `0.2.1-0`，拒绝 `0.4.0-0` / `0.4.0`。
 - `engines.node: ^22.19.0 || >=24.0.0` 按 semver 命中 22.19.0+ 与 24.x+；本机实际运行环境为 Node `v24.22.3`。
+- 2026-12-19：首次发布 npm `0.2.2`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过；`npm pack` 产物含 `README-en.md` 与 `CHANGELOG.md`。
 
 **未验证 / 未包含**：
 

@@ -4,6 +4,7 @@
   "description": "Deterministic three-statement tie-out and workpaper for DeepSeek Harness: balance sheet, income statement and cash flow arithmetic checks, multi-period cash continuity, optional retained-earnings rollforward, Markdown workpaper output, and a deterministic SHA-256 evidence manifest for the CLI.",
   "type": "module",
   "main": "./index.js",
+  "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
     "./lib/statement.mjs": "./lib/statement.mjs",

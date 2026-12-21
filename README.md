@@ -15,6 +15,15 @@ DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.2**�
 
 > **npm 发布状态（2026-12-19）**：已发布 [`dsh-fin-statement@0.2.2`](https://www.npmjs.com/package/dsh-fin-statement)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.2.2`。英文说明见 [README-en.md](README-en.md)。
 
+### 运行时开销与权限速览
+
+| 维度 | 声明与边界 |
+|---|---|
+| **挂载组件** | 1 个宿主工具（`fin_statement_check`）与独立离线 CLI（`dsh-fin-statement`）；纯 JS host-only，无 UI、零第三方依赖 |
+| **权限与隔离** | 工具调用本身零落盘；仅独立 CLI 在显式指定 `--out` / `--evidence-out` 时输出工作底稿与 SHA-256 证据清单 |
+| **外联与网络** | 零外联、零遥测；全部 15 类三表算术勾稽检查在本地确定性完成 |
+| **模型与上下文开销** | 0 模型调用；仅作纯算术勾稽，不生成财报、不作审计意见或会计准则解释 |
+
 ## 工具
 
 插件注册一个模型可见工具：`fin_statement_check`。

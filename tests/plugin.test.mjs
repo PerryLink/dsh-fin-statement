@@ -310,8 +310,8 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
   assert.deepEqual(pkg.dsh, { manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
-  assert.equal(pkg.engines.node, '^22.19.0 || >=24.0.0')
-  assert.equal(pkg.engines.dsh, '>=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0')
+  assert.equal(pkg.engines.node, '>=24.9.0 <25')
+  assert.equal(pkg.engines.dsh, '>=0.3.0-rc.4 <0.4.0-0')
   assert.match(pkg.scripts.test, /node --test/)
   assert.equal(pkg.exports['.'], './index.js')
   assert.equal(pkg.exports['./lib/statement.mjs'], './lib/statement.mjs')
@@ -344,7 +344,7 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   }
 
   const patch = await readFile(new URL('cordis.patch.yml', root), 'utf8')
-  assert.match(patch, /id: dsh-fin-statement/)
+  assert.match(patch, /id: perrylink-fin-statement/)
   assert.match(patch, /name: dsh-fin-statement/)
   assert.match(patch, /config: \{\}/)
 

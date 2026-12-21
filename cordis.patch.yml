@@ -1,6 +1,6 @@
 # dsh-fin-statement bundle layer: register the fin_statement_check tool.
 # Stateless and in-memory: no config, no storage, no network.
 - insert:
-    - id: dsh-fin-statement
+    - id: perrylink-fin-statement
       name: dsh-fin-statement
       config: {}

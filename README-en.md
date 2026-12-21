@@ -1,20 +1,20 @@
 # dsh-fin-statement
 
-Deterministic three-statement tie-out and workpaper plugin for DeepSeek Harness. Version **0.2.2** · Apache-2.0 · host-only · pure ESM JavaScript, no build step, zero runtime dependencies.
+Deterministic three-statement tie-out and workpaper plugin for DeepSeek Harness. Version **0.2.3** · Apache-2.0 · host-only · pure ESM JavaScript, no build step, zero runtime dependencies.
 
 > **Community plugin — not affiliated with DeepSeek.** DeepSeek and DeepSeek Harness are names of their respective owners.
 >
 > **Arithmetic only.** This plugin does **not** produce an audit opinion, attestation, tax conclusion or accounting-standard interpretation. It does not write financial statements, call a model or use the network. It does nothing beyond the checks listed below.
 
 - Chinese README: [README.md](README.md)
-- npm: [`dsh-fin-statement@0.2.2`](https://www.npmjs.com/package/dsh-fin-statement) — first published 2026-12-19 with a manual npm token (**no provenance / OIDC attestation**)
+- npm: [`dsh-fin-statement@0.2.3`](https://www.npmjs.com/package/dsh-fin-statement) — first published 2026-12-19 with a manual npm token (**no provenance / OIDC attestation**)
 - GitHub: <https://github.com/PerryLink/dsh-fin-statement>
 - Declared/tested compatibility: DeepSeek Harness `0.3.0-rc.4` (2026-12-18); see [Verification](#verification)
 
 ## Install
 
 ```sh
-# npm channel (0.2.2)
+# npm channel (0.2.3)
 dsh plugin --profile web add dsh-fin-statement
 
 # local tarball channel
@@ -125,7 +125,7 @@ node bin/dsh-fin-statement.mjs check --file statements.json --out workpaper.md -
 {
   "schema": "dsh-fin-statement/evidence/v1",
   "hash_algorithm": "sha256",
-  "tool": { "name": "dsh-fin-statement", "version": "0.2.2" },
+  "tool": { "name": "dsh-fin-statement", "version": "0.2.3" },
   "generated_at": "2026-12-18T00:00:00.000Z",
   "inputs": [{ "role": "statements", "path": "statements.json", "bytes": 1234, "sha256": "..." }],
   "outputs": [{ "role": "workpaper", "path": "workpaper.md", "format": "markdown", "bytes": 5678, "sha256": "..." }],
@@ -156,7 +156,7 @@ const result = checkStatements(statements, { tolerance: 1, format: 'markdown' })
 - **Permissions:** the plugin requests no host permission service or filesystem/network capability. Whether the tool may be called is decided by the host's tool policy/approval layer. The plugin has no access-control or DLP layer of its own.
 - **Data / privacy:** tool arguments and results (including the workpaper) enter the DSH session record and are persisted by the host. Treat entity names, period labels and amounts as session data; do not put unnecessary sensitive information in the input.
 - **Not official / not certified:** this is a community plugin, **not** a DeepSeek official plugin, and has not been reviewed, certified or security-audited by DeepSeek. It is not listed in an official marketplace as an official plugin, and no such claim is made.
-- **Supply chain:** Apache-2.0, zero runtime dependencies, no build step, no install scripts. The first npm publication (`0.2.2`) was made manually with an npm token and therefore has **no npm provenance**.
+- **Supply chain:** Apache-2.0, zero runtime dependencies, no build step, no install scripts. The first npm publication (`0.2.3`) was made manually with an npm token and therefore has **no npm provenance**.
 
 ## Limits (not done)
 
@@ -182,7 +182,7 @@ Local tests (`npm test` = `node --test tests/*.test.mjs`), 2026-12-18, Node `v24
 
 Coverage includes: clean one/multi-period statements with and without `equityRollforward`; negative amounts; each of the 15 codes isolated; tolerance boundaries and floating-point noise; `CF_LINK`; rollforward checks; path-prefixed validation errors and error-count cap; unknown-field handling; Markdown structure/escaping; CLI `check`/`validate`/`--help` and evidence-manifest behavior (hashes, fixed `--at`, refusing overwrites, no output for invalid input); tool schema against the DSH JSON-Schema subset; Cordis registration/disposal; manifest/patch/locale/icon/README coherence.
 
-2026-12-19: npm tarball first published; temporary-profile install/uninstall smoke (`dsh plugin --profile smoke add ./dsh-fin-statement-0.2.2.tgz`, pnpm `+ dsh-fin-statement 0.2.2`) and `dsh --profile smoke --dump-config` composition on DSH `0.3.0-rc.4` succeeded.
+2026-12-19: npm tarball first published; temporary-profile install/uninstall smoke (`dsh plugin --profile smoke add ./dsh-fin-statement-0.2.2.tgz`, pnpm `+ dsh-fin-statement 0.2.3`) and `dsh --profile smoke --dump-config` composition on DSH `0.3.0-rc.4` succeeded.
 
 **Unverified / not included:**
 

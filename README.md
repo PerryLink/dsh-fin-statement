@@ -1,6 +1,6 @@
 # dsh-fin-statement
 
-DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.2**，host-only、纯 JS、无构建、无第三方依赖）。
+DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.3**，host-only、纯 JS、无构建、无第三方依赖）。
 
 > **声明 / Disclaimer**：本项目是 PerryLink 社区插件，**与 DeepSeek 官方无关联（not affiliated with DeepSeek）**。DeepSeek、DeepSeek Harness 等名称归其各自权利人所有。许可证：Apache-2.0。
 
@@ -13,7 +13,7 @@ DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.2**�
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
-> **npm 发布状态（2026-12-19）**：已发布 [`dsh-fin-statement@0.2.2`](https://www.npmjs.com/package/dsh-fin-statement)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.2.2`。英文说明见 [README-en.md](README-en.md)。
+> **npm 发布状态（2026-12-19）**：已发布 [`dsh-fin-statement@0.2.3`](https://www.npmjs.com/package/dsh-fin-statement)（首次发布，手工 token，**无 npm provenance / OIDC 证明**）；GitHub tag/Release 为 `v0.2.3`。英文说明见 [README-en.md](README-en.md)。
 
 ### 运行时开销与权限速览
 
@@ -190,7 +190,7 @@ DeepSeek Harness 的**确定性三表勾稽与工作底稿**插件（**0.2.2**�
 ## 安装与启用（临时 profile 已验证；真实 GUI 未验证）
 
 ```sh
-# npm 渠道（0.2.2）
+# npm 渠道（0.2.3）
 dsh plugin --profile web add dsh-fin-statement
 
 # 或本地 tarball 渠道
@@ -198,7 +198,7 @@ npm pack
 dsh plugin --profile web add ./dsh-fin-statement-0.2.2.tgz
 ```
 
-2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-fin-statement-0.2.2.tgz` 安装成功（pnpm 输出 `+ dsh-fin-statement 0.2.2`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-fin-statement`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
+2026-12-19：在临时 `DSH_HOME` 的临时 profile 中执行 `dsh plugin --profile smoke add ./dsh-fin-statement-0.2.2.tgz` 安装成功（pnpm 输出 `+ dsh-fin-statement 0.2.3`），并已卸载；`dsh --profile smoke --dump-config` 在 DSH `0.3.0-rc.4` 下成功把本包组合进 profile（`- id: dsh-fin-statement`）。**真实 GUI 会话中的激活与工具调用仍未验证。**
 
 本包是标准 DSH bundle：
 
@@ -215,7 +215,7 @@ dsh plugin --profile web add ./dsh-fin-statement-0.2.2.tgz
 - **权限**：不申请/调用宿主权限服务或文件/网络能力；工具是否可被调用由宿主的工具策略/审批层决定。本插件没有自己的访问控制或 DLP 层。
 - **数据与隐私**：工具参数与结果（含底稿）会进入 DSH 会话记录并由宿主持久化；主体名、期间标签与金额均属会话数据，请勿在输入中放入不必要的敏感信息。本插件不做脱敏、加密或 DLP。
 - **非官方与认证**：社区插件，**不是 DeepSeek 官方插件**，未经官方审核、认证或安全审计；不声称已进入官方市场或获得官方背书。SHA-256 证据清单只绑定生成时刻的输入/底稿字节一致性，不是可信时间戳、数字签名或审计意见，也不验证输入真实性。
-- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.2.2` 首包为手工 token 发布，**无 provenance**。
+- **依赖与构建**：Apache-2.0、零运行时依赖、无构建步骤、无安装脚本；`0.2.3` 首包为手工 token 发布，**无 provenance**。
 
 ## CLI
 
@@ -236,7 +236,7 @@ node bin/dsh-fin-statement.mjs check --file statements.json --out workpaper.md -
 {
   "schema": "dsh-fin-statement/evidence/v1",
   "hash_algorithm": "sha256",
-  "tool": { "name": "dsh-fin-statement", "version": "0.2.2" },
+  "tool": { "name": "dsh-fin-statement", "version": "0.2.3" },
   "generated_at": "2026-12-18T00:00:00.000Z",
   "inputs": [{ "role": "statements", "path": "statements.json", "bytes": 1234, "sha256": "…" }],
   "outputs": [{ "role": "workpaper", "path": "workpaper.md", "format": "markdown", "bytes": 5678, "sha256": "…" }],
@@ -326,7 +326,7 @@ node --test tests/*.test.mjs
 - 2026-12-18：用 checkout 的 vendored Cordis 4.2.1 运行时（`root.provide('tools', …)` + `root.plugin({name, inject, apply})`）挂载插件：`fin_statement_check` 注册成功、执行返回 clean、`root.fiber.dispose()` 后注册被清理。
 - `engines.dsh: >=0.2.1-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0` 按 DSH 的 semver 规则（`includePrerelease: true`；strict 亦通过）命中 `0.3.0-rc.4` / `0.3.0` / `0.3.9` / `0.2.1-0`，拒绝 `0.4.0-0` / `0.4.0`。
 - `engines.node: ^22.19.0 || >=24.0.0` 按 semver 命中 22.19.0+ 与 24.x+；本机实际运行环境为 Node `v24.22.3`。
-- 2026-12-19：首次发布 npm `0.2.2`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过；`npm pack` 产物含 `README-en.md` 与 `CHANGELOG.md`。
+- 2026-12-19：首次发布 npm `0.2.3`（手工 token，无 provenance）；临时 profile 安装/卸载 smoke 与 `dsh --profile smoke --dump-config`（DSH `0.3.0-rc.4`）通过；`npm pack` 产物含 `README-en.md` 与 `CHANGELOG.md`。
 
 **未验证 / 未包含**：
 

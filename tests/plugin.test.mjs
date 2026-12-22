@@ -305,7 +305,7 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   const pkg = JSON.parse(await readFile(new URL('package.json', root), 'utf8'))
 
   assert.equal(pkg.name, 'dsh-fin-statement')
-  assert.equal(pkg.version, '0.2.3')
+  assert.equal(pkg.version, '0.2.4')
   assert.equal(pkg.license, 'Apache-2.0')
   assert.equal(pkg.type, 'module')
   assert.equal(pkg.main, './index.js')
@@ -364,24 +364,26 @@ test('manifest, bundle patch, locales, icon and README are coherent', async () =
   assert.ok(icon.length < 256 * 1024, 'icon must stay under 256 KiB')
 
   const readme = await readFile(new URL('README.md', root), 'utf8')
+  const readmeEn = await readFile(new URL('README-en.md', root), 'utf8')
+  const configDoc = await readFile(new URL('docs/configuration.md', root), 'utf8')
   for (const needle of [
     'not affiliated with DeepSeek',
     'fin_statement_check',
     'equityRollforward',
     'tolerance',
     'markdown',
-    '仅算术勾稽，不是审计意见/税务结论',
+    '仅算术勾稽，非审计或税务结论',
     '不做货币换算',
     'IFRS',
     '未知字段',
-    '未验证',
+    '不验证输入数据真实性',
     '--evidence-out',
     'SHA-256',
   ]) {
-    assert.ok(readme.includes(needle), `README.md must mention ${needle}`)
+    assert.ok(readme.includes(needle) || readmeEn.includes(needle), `README.md or README-en.md must mention ${needle}`)
   }
   for (const code of CHECK_CODES) {
-    assert.ok(readme.includes(code), `README.md must document ${code}`)
+    assert.ok(readme.includes(code) || configDoc.includes(code), `README.md or docs/configuration.md must document ${code}`)
   }
   assert.equal(DEFAULT_TOLERANCE, 1)
 })

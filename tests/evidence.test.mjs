@@ -28,7 +28,7 @@ function sampleManifest(overrides = {}) {
     input: { path: 'statements.json', bytes: Buffer.from('{"periods":[]}\n', 'utf8') },
     workpaper: { path: 'workpaper.md', bytes: '# 三表勾稽工作底稿\n', format: 'markdown' },
     result: sampleResult(),
-    toolVersion: '0.2.4',
+    toolVersion: '0.2.5',
     generatedAt: '2026-12-18T08:00:00+08:00',
     tolerance: 1,
     ...overrides,
@@ -60,7 +60,7 @@ test('manifest binds input bytes, workpaper bytes, version, timestamp and bounda
   assert.equal(manifest.schema, EVIDENCE_SCHEMA)
   assert.equal(manifest.hash_algorithm, EVIDENCE_HASH_ALGORITHM)
   assert.equal(manifest.tool.name, 'dsh-fin-statement')
-  assert.equal(manifest.tool.version, '0.2.4')
+  assert.equal(manifest.tool.version, '0.2.5')
   assert.equal(manifest.generated_at, '2026-12-18T00:00:00.000Z')
   assert.deepEqual(manifest.inputs, [{
     role: 'statements',

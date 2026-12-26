@@ -25,7 +25,7 @@ node bin/dsh-fin-statement.mjs validate --file statements.json
 node bin/dsh-fin-statement.mjs check --file statements.json --tolerance 0.01 --out workpaper.md --evidence-out evidence.json
 ```
 
-3. 或在 DSH 会话中调用 `fin_statement_check`，传入 `statements` 对象及可选 `tolerance`（默认 `1`）、`format`（`"markdown"` 或 `"json"`）。
+3. 或在 DSH 会话中直接发一条只读验活指令（例如：“用 `fin_statement_check` 按 `tolerance: 0.01` 勾稽这份三表 JSON 并输出 Markdown 底稿”），传入 `statements` 对象及可选 `tolerance`（默认 `1`，分位精确核对请设为 `0.01`）、`format`（`"markdown"` 或 `"json"`）。
 
 ## 核心能力
 

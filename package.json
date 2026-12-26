@@ -24,7 +24,8 @@
     "docs/*.md",
     "CHANGELOG.md",
     "LICENSE",
-    "bin"
+    "bin",
+    "skills"
   ],
   "dsh": {
     "manifestVersion": 1,

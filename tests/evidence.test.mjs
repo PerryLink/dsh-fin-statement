@@ -60,7 +60,7 @@ test('manifest binds input bytes, workpaper bytes, version, timestamp and bounda
   assert.equal(manifest.schema, EVIDENCE_SCHEMA)
   assert.equal(manifest.hash_algorithm, EVIDENCE_HASH_ALGORITHM)
   assert.equal(manifest.tool.name, 'dsh-fin-statement')
-  assert.equal(manifest.tool.version, '0.2.5')
+  assert.equal(manifest.tool.version, '0.2.6')
   assert.equal(manifest.generated_at, '2026-12-18T00:00:00.000Z')
   assert.deepEqual(manifest.inputs, [{
     role: 'statements',

@@ -244,7 +244,7 @@ function inputObject(args) {
   return args !== null && typeof args === 'object' && !Array.isArray(args) ? args : {}
 }
 
-function makeCheckTool() {
+function makeCheckTool(fiberSignal) {
   return {
     name: TOOL_NAME,
     description: TOOL_DESCRIPTION,
@@ -259,8 +259,11 @@ function makeCheckTool() {
         return [{ type: 'text', text: JSON.stringify(value, null, 2) }]
       },
     },
-    async execute(args) {
+    isConcurrencySafe: () => true,
+    async execute(args, exec) {
       try {
+        const signal = exec?.signal && fiberSignal ? AbortSignal.any([exec.signal, fiberSignal]) : (exec?.signal ?? fiberSignal)
+        signal?.throwIfAborted()
         const input = inputObject(args)
         return checkStatements(input.statements, {
           tolerance: input.tolerance,
@@ -282,7 +285,9 @@ function makeCheckTool() {
  * @param {object} ctx Cordis host plugin context (requires `tools`)
  */
 export function apply(ctx) {
-  const tools = [makeCheckTool()]
+  const fiberSignal = ctx?.fiber?.signal
+  if (fiberSignal?.aborted) return
+  const tools = [makeCheckTool(fiberSignal)]
   ctx.effect(() => {
     const disposers = tools.map((tool) => ctx.tools.register(tool))
     return () => {

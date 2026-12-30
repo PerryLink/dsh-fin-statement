@@ -183,7 +183,7 @@ const ROLLFORWARD_SCHEMA = {
     'otherAppropriations',
     'endingRetainedEarnings',
   ],
-  description: '可选：留存收益滚动表，视为覆盖最后一期（期间列表最后一期）。endingRetainedEarnings = beginningRetainedEarnings + netProfit - dividends - otherAppropriations；netProfit 应与最后一期 incomeStatement.netProfit 一致；endingRetainedEarnings 应与最后一期 balanceSheet.equity.retainedEarnings 一致。',
+  description: '可选：留存收益滚动表，视为覆盖最后一期（期间列表最后一期）。endingRetainedEarnings = beginningRetainedEarnings + netProfit - dividends - otherAppropriations；netProfit 应与最后一期 incomeStatement.netProfit 一致。',
   properties: {
     beginningRetainedEarnings: NUMBER('期初留存收益。'),
     netProfit: NUMBER('本期净利润（与最后一期利润表净利润核对）。'),
@@ -262,8 +262,8 @@ function makeCheckTool(fiberSignal) {
     isConcurrencySafe: () => true,
     async execute(args, exec) {
       try {
-        const signal = exec?.signal && fiberSignal ? AbortSignal.any([exec.signal, fiberSignal]) : (exec?.signal ?? fiberSignal)
-        signal?.throwIfAborted()
+        exec?.signal?.throwIfAborted()
+        fiberSignal?.throwIfAborted()
         const input = inputObject(args)
         return checkStatements(input.statements, {
           tolerance: input.tolerance,
@@ -286,7 +286,7 @@ function makeCheckTool(fiberSignal) {
  */
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return
+  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
   const tools = [makeCheckTool(fiberSignal)]
   ctx.effect(() => {
     const disposers = tools.map((tool) => ctx.tools.register(tool))

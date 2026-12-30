@@ -8,6 +8,7 @@
  * `{ ok: false, error }` instead of throwing into the host.
  */
 import { checkStatements } from './lib/statement.mjs'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-fin-statement'
 export const inject = ['tools']
@@ -286,7 +287,7 @@ function makeCheckTool(fiberSignal) {
  */
 export function apply(ctx) {
   const fiberSignal = ctx?.fiber?.signal
-  if (ctx?.fiber?.isDisposed || fiberSignal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const tools = [makeCheckTool(fiberSignal)]
   ctx.effect(() => {
     const disposers = tools.map((tool) => ctx.tools.register(tool))

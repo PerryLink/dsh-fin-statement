@@ -4,7 +4,7 @@
 
 **DSH 0.4.x용 재무 3표 결정론적 산술 대사 및 조서 생성 플러그인**
 
-DSH 0.4.x · v0.2.7 · Pure JS · 설정 불필요
+DSH 0.4.x · v0.2.8 · Pure JS · 설정 불필요
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · **한국어** · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

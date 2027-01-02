@@ -4,7 +4,7 @@
 
 **Plugin déterministe de contrôle arithmétique des trois états financiers et feuille de travail pour DSH 0.4.x**
 
-DSH 0.4.x · v0.2.7 · Pure JS · Zéro configuration
+DSH 0.4.x · v0.2.8 · Pure JS · Zéro configuration
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · **Français** · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

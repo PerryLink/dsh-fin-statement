@@ -4,7 +4,7 @@
 
 **面向 DSH 0.4.x 的確定性財務三表算術勾稽與工作底稿外掛**
 
-DSH 0.4.x · v0.2.7 · Pure JS · 零配置
+DSH 0.4.x · v0.2.8 · Pure JS · 零配置
 
 [简体中文](README.md) · [English](README-en.md) · **繁體中文** · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

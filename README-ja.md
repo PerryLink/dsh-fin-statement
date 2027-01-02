@@ -4,7 +4,7 @@
 
 **DSH 0.4.x 向け財務三表決定論的検算・調書作成プラグイン**
 
-DSH 0.4.x · v0.2.7 · Pure JS · 設定不要
+DSH 0.4.x · v0.2.8 · Pure JS · 設定不要
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · **日本語** · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

@@ -4,7 +4,7 @@
 
 **DSH 0.4.x के लिए निश्चित तीन-विवरण अंकगणितीय मिलान और वर्कपेपर प्लगइन**
 
-DSH 0.4.x · v0.2.7 · Pure JS · शून्य-कॉन्फ़िगरेशन
+DSH 0.4.x · v0.2.8 · Pure JS · शून्य-कॉन्फ़िगरेशन
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · **हिन्दी** · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

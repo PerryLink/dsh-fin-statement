@@ -4,7 +4,7 @@
 
 **Deterministisches Plugin für Drei-Abschlüsse-Rechenprüfung & Arbeitspapier für DSH 0.4.x**
 
-DSH 0.4.x · v0.2.7 · Pure JS · Konfigurationsfrei
+DSH 0.4.x · v0.2.8 · Pure JS · Konfigurationsfrei
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · **Deutsch** · [Русский](README-ru.md)
 

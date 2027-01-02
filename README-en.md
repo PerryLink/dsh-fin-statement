@@ -1,106 +1,54 @@
+<div align="center">
+
 # dsh-fin-statement
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
+**Deterministic Three-Statement Arithmetic Tie-Out & Workpaper Plugin for DSH 0.4.x**
 
-[中文](README.md)
+DSH 0.4.x · v0.2.7 · Pure JS · Zero-Config
 
-Deterministic three-statement arithmetic tie-out and workpaper plugin for DeepSeek Harness (DSH). Pure JS with zero runtime dependencies, providing 15 balance sheet, income statement, and cash flow checks, Markdown workpapers, and a standalone CLI with SHA-256 evidence manifests.
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-## Overview
+</div>
 
-`dsh-fin-statement` is a host-only pure-JS plugin registering `fin_statement_check`, paired with a standalone offline CLI (`dsh-fin-statement`) and embeddable library APIs (`lib/statement.mjs`, `lib/evidence.mjs`). It performs strictly deterministic arithmetic checks across single- or multi-period statements (plus optional `equityRollforward`), guaranteeing identical findings, counts, and Markdown workpapers for identical inputs. The CLI optionally writes a reproducible SHA-256 evidence manifest binding input and workpaper bytes.
-
-## Quick Start
-
-1. Install the plugin in your DSH profile:
-
-```bash
-dsh plugin --profile web add dsh-fin-statement
-```
-
-2. Run the standalone CLI to validate input and generate a workpaper plus SHA-256 evidence manifest:
-
-```bash
-node bin/dsh-fin-statement.mjs validate --file statements.json
-node bin/dsh-fin-statement.mjs check --file statements.json --tolerance 0.01 --out workpaper.md --evidence-out evidence.json
-```
-
-3. Or invoke `fin_statement_check` in a DSH session with `statements`, optional `tolerance` (default `1`), and `format` (`"markdown"` or `"json"`).
+`dsh-fin-statement` (Cordis ID: `perrylink-fin-statement`) is a pure-JS, zero-dependency deterministic financial statement tie-out plugin. It registers the `fin_statement_check` tool alongside a standalone offline CLI (`dsh-fin-statement`) and library API (`lib/statement.mjs`, `lib/evidence.mjs`), executing 15 arithmetic checks across balance sheet, income statement, and cash flow with Markdown workpapers and CLI SHA-256 evidence manifests.
 
 ## Core Capabilities
 
-- **15 Deterministic Three-Statement Checks**: Covers Balance Sheet (5 checks including `BS_CASH_EXCEEDS_CURRENT` warning), Income Statement (3 checks), Cash Flow (3 checks), cross-period cash continuity (`CF_LINK`), and final-period retained-earnings rollforward (3 checks).
-- **Float-Safe Tolerance Matching**: Evaluates a closed tolerance interval plus `64 × Number.EPSILON × max(1, |expected|, |actual|)` to absorb IEEE 754 rounding noise even at `tolerance = 0`.
-- **Structured Workpaper Generation**: Emits a plain-text Markdown workpaper with entity metadata, per-period tables, finding details, and scope disclaimers, or structured JSON via `format: "json"`.
-- **Standalone CLI & SHA-256 Evidence Manifest**: Offers `validate` and `check` commands and generates byte-reproducible `dsh-fin-statement/evidence/v1` manifests with `--out`, `--evidence-out`, and optional `--at`.
-- **Zero-Dependency Library API**: Exports `checkStatements`, `validateStatements`, `evaluateChecks`, `renderWorkpaper`, and `buildEvidenceManifest`; never throws uncaught exceptions into the host.
+- **15 Deterministic Checks**: Covers balance sheet (5, including `BS_CASH_EXCEEDS_CURRENT` warning), income statement (3), cash flow (3), multi-period cash continuity (`CF_LINK`), and optional final-period retained-earnings rollforward (`equityRollforward`, 3); unknown fields are ignored.
+- **Float-Safe Tolerance**: Uses closed-interval tolerance with `64 × Number.EPSILON × max(1, |expected|, |actual|)` rounding absorption, supporting exact `tolerance = 0` decimal comparisons.
+- **Structured Workpapers**: Generates clean Markdown workpapers by default (`format: "markdown"`) with entity metadata, per-period statements, findings, and scope disclaimers, or structured JSON via `format: "json"`.
+- **Standalone CLI & SHA-256 Evidence Manifest**: Supports `validate` and `check` subcommands (exit `0` clean / `2` findings / `1` invalid input) and emits byte-reproducible `dsh-fin-statement/evidence/v1` manifests with `--out` + `--evidence-out`.
 
-## How It Works
-
-`fin_statement_check` validates input structure and finite numeric bounds (magnitude ≤ `1e300`, negatives allowed, unknown fields ignored), executes 11 per-period checks in fixed order, adds `CF_LINK` between consecutive periods, adds 3 `equityRollforward` checks on the final period when provided, and returns `{ ok, entity, currency, periodCount, findings, summary, clean, markdown? }`. `ok: true` indicates valid input and completed execution; `clean: true` indicates zero errors and zero warnings.
-
-## Commands, Tools & UI
-
-This plugin exposes 1 host tool and 1 standalone CLI, with no custom Web UI:
+## Entry Points
 
 | Entry | Name | Description |
 | --- | --- | --- |
-| DSH Tool | `fin_statement_check` | Validates `statements` with optional `tolerance` and `format`; stateless with zero disk writes |
-| Standalone CLI | `dsh-fin-statement` | `validate` / `check` commands; exit codes `0` (clean), `2` (findings), `1` (invalid input/args) |
+| DSH Tool | `fin_statement_check` | Accepts `statements`, `tolerance`, and `format`; returns tie-out results and Markdown workpaper (stateless, zero disk writes). |
+| Standalone CLI | `dsh-fin-statement` | Provides `validate` / `check` subcommands with optional workpaper and SHA-256 evidence manifest output. |
+| Library API | `lib/statement.mjs` / `lib/evidence.mjs` | Exports pure functions `checkStatements`, `validateStatements`, `renderWorkpaper`, and `buildEvidenceManifest`. |
 
-See [docs/configuration.md](docs/configuration.md) for all 15 check codes, input schema rules, CLI options, and library exports.
+## Installation
+
+Requirements: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1` (pure ESM, zero runtime dependencies).
+
+```bash
+dsh plugin --profile <name> add dsh-fin-statement
+```
 
 ## Configuration
 
-No Schemastery config keys (`config: {}` in `cordis.patch.yml`), environment variables, or persistent storage directories are required. See [docs/configuration.md](docs/configuration.md) for full tool parameter details.
+This plugin is zero-config with no Schemastery `Config` keys (`config: {}` in `cordis.patch.yml`), environment variables, or local storage directories. See [docs/configuration.md](docs/configuration.md) for all 15 check codes, input schema, and CLI flags.
 
-## Security Boundaries, Permissions & Known Limitations
+## Security & Privacy
 
-- **Offline, Zero Network, Zero Model Calls**: Plugin code imports no network, filesystem, or child-process modules (only `node:crypto` in `lib/evidence.mjs`). Tool execution performs zero disk writes; the CLI writes only to explicit `--out` / `--evidence-out` paths and refuses to overwrite inputs or reuse the same path.
-- **Arithmetic Tie-Out Only**: Not an audit opinion, review conclusion, or tax attestation; does not perform currency conversion, IFRS/GAAP interpretation, or source verification.
-- **Scope Boundaries**: Does not check multi-period beginning retained earnings against prior ending retained earnings, cash-flow footnotes, or disclosures; `tolerance` is global rather than per-account; SHA-256 manifests prove byte binding only, not trusted timestamps or digital signatures.
-- **Session Data**: Tool arguments and workpaper outputs are stored in DSH session history; avoid passing unnecessary sensitive fields.
+- **100% Offline, Zero Network, Zero Model Calls**: Imports no network, child-process, or filesystem modules in the core tool (only `node:crypto` in `lib/evidence.mjs` for SHA-256); tool calls write nothing to disk, and the CLI writes only to explicit `--out` / `--evidence-out` targets without overwriting inputs.
+- **Arithmetic Only — Not Audit or Tax Advice**: Does not fabricate numbers, convert currencies, interpret IFRS/CAS standards, verify input authenticity, or substitute for an audit or tax opinion.
+- **Scope & Session Notice**: `tolerance` is global, and SHA-256 manifests prove byte integrity rather than digital signatures; avoid placing unnecessary sensitive details in DSH session inputs.
 
-## Compatibility
+## Documentation & License
 
-<!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
-<!-- /automd:compat -->
-
-<!-- automd:npm-downloads -->
-> npm total downloads: **535** (2026-12-19 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-fin-statement); raw npm count incl. CI/mirrors/bots)
-<!-- /automd:npm-downloads -->
-
-Pure ESM, zero runtime dependencies, no build step.
-
-## Extensions & Advanced Usage
-
-- **Embed in Node.js Pipelines**: Import pure functions directly from `dsh-fin-statement/lib/statement.mjs` and `dsh-fin-statement/lib/evidence.mjs` for automated CI or close checks.
-- **Month-End Close Stack**: Pair with `dsh-finclose-workbench`, `dsh-finops-suite`, and `dsh-deliverables` for read-only close orchestration and formatted deliverables.
-
-## FAQ
-
-**Does `ok: true` mean the financial statements balanced?**
-No. `ok: true` only means the input was valid and checks ran; `clean: true` (`errors === 0 && warnings === 0`) indicates zero findings.
-
-**Why doesn't `0.3 - 0.1 - 0.2` trigger a false positive when `tolerance` is `0`?**
-Comparisons add `64 × Number.EPSILON × max(1, |expected|, |actual|)` to absorb binary floating-point rounding artifacts while still catching real decimal discrepancies.
-
-**Does `fin_statement_check` write an evidence manifest to disk?**
-No. The DSH tool is stateless and performs no file I/O; use the standalone CLI (`--out` and `--evidence-out`) or `buildEvidenceManifest` to generate manifests.
-
-## Ecosystem & Interoperability
-
-`dsh-fin-statement` is the core three-statement tie-out engine in the PerryLink DSH finance suite, available as the optional 5th component alongside `dsh-finops-suite` and integrated with `dsh-finclose-workbench`, `dsh-fin-sources`, and `dsh-deliverables`. See [docs/family.md](docs/family.md) for the full catalog.
-
-## Development & License
-
-```bash
-npm test
-# or
-node --test tests/*.test.mjs
-```
-
-Released under the [Apache-2.0](LICENSE) license. Community plugin, not affiliated with DeepSeek.
-
-<!-- automd:footer -->
+- Chinese Market Brief: [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- English Market Brief: [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- Configuration & Ecosystem: [docs/configuration.md](docs/configuration.md) · [docs/family.md](docs/family.md)
+- License: Apache-2.0, see [LICENSE](LICENSE). This is a community plugin and is not affiliated with DeepSeek.

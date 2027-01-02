@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Financial statement tie-out",
-    "description": "Deterministic arithmetic tie-out and workpaper for the balance sheet, income statement and cash flow: totals, net profit, cash reconciliation, multi-period cash continuity and optional retained-earnings rollforward. Arithmetic only; no audit or tax opinion."
+    "description": "Deterministic arithmetic tie-out and workpaper for the balance sheet, income statement and cash flow: totals, net profit, cash reconciliation, multi-period cash continuity and optional retained-earnings rollforward. Arithmetic only; no audit or tax opinion.",
+    "detail": "Pure-JS, zero-dependency financial statement tie-out plugin for DSH 0.4.x registering fin_statement_check alongside a standalone CLI (dsh-fin-statement) and library API. Runs 15 deterministic checks across balance sheet, income statement, cash flow, multi-period cash continuity (CF_LINK), and optional retained-earnings rollforward with float-safe tolerance, Markdown/JSON workpapers, and CLI SHA-256 evidence manifests."
   }
 }
